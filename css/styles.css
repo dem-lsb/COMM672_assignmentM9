@@ -1,0 +1,170 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+}
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 10px;
+}
+a {
+    color: #e6a563;
+}
+a:hover {
+    opacity: 0.8;
+}
+h2 {
+    text-align: center;
+}
+img {
+    width: 100%;
+}
+/**Header**/
+header {
+    background-color: #efefef;
+}
+header a {
+    text-decoration: none;
+    color: #000
+}
+header a:hover {
+    color: #e6a563;
+}
+header .container {
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+header .container a:first-child {
+    width: 250px;
+    margin-right: auto;
+}
+header ul {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+}
+.button {
+    background-color: #e6a563;
+    border-radius: 10px;
+    padding: 5px 10px;
+}
+.button:hover {
+    background-color: #fff;
+}
+nav li {
+    margin: 0 1em;
+    position: relative;
+    padding: 10px;
+}
+
+.sub-menu {
+    flex-direction: column;
+    position: absolute;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #efefef;
+    padding: 10px 20px 20px 20px;
+    border-radius: 20px;
+    max-width: fit-content;
+    margin-top: 10px;
+    display: none;
+}
+
+.sub-menu li {
+    width: 100%;
+    margin: 0;
+}
+
+nav li:hover > .sub-menu {
+    display: flex;
+}
+
+.navToggler, .navTogglerMenu {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    header {
+    position: relative; 
+  }
+    header nav {
+        position: absolute;
+        width: 100%;
+        top: 100%;
+        left: 0;
+    }
+    header .container a:first-child {
+        width: 100%;
+    }
+
+    header .container a img {
+        width: 55%;
+    }
+    
+    header nav ul {
+        flex-direction: column;
+        background-color: #efefef;
+        padding: 0;
+        gap: 0;
+        margin: 0;
+        border-top: 1px solid #fff;
+    }
+
+    header nav li {
+        text-align: center;
+        border-bottom: 1px solid #fff;
+        width: 100%;
+        margin: 0;
+        padding: 10px 0;
+    }
+
+    nav li a {
+        display: block;
+        padding: 20px;
+        width: 100%;
+    }
+
+    nav .btn {
+        width: 100%;
+        border-radius: 0;
+        display: block;
+        padding: 20px;
+    }
+
+    header nav li:last-child {
+        padding: 0;
+    }
+   .sub-menu {
+        display: flex;
+        position: relative;
+        border-radius: 0;
+        max-width: 100%;
+        padding: 0;
+    }
+
+    .navTogglerMenu {
+        display: block;
+    }
+
+    .navTogglerMenu img {
+        width: 25px;
+    }
+
+    .menuClose, nav, .navToggler:checked ~ .navTogglerMenu .menuOpen {
+        display: none;
+    }
+
+    .navToggler:checked ~ nav, .navToggler:checked ~ .navTogglerMenu .menuClose {
+        display: block;
+    }
+
+    .button {
+        border-radius: 0;
+    }
+}
